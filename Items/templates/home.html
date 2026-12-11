@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Shopping List Management{% endblock %}
+{% block content %}
+    <h1>Welcome to Shopping List Management</h1>
+    <p>Manage your shopping lists easily.</p>
+    <a href="{% url 'slist_create' %}"><button type="button">Create New Shopping List</button></a>
+    <br><br>
+    <a href="{% url 'list' %}"><button type="button">View All Shopping Lists</button></a>
+{% endblock %}
