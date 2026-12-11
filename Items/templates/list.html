@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Lists{% endblock %}
+{% block content %}
+    <h1>My Shopping Lists</h1>
+    <a href="{% url 'slist_create' %}">Create New List</a>
+    <hr>
+    {% for s in list %}
+        <h3>{{ s.title }}</h3>
+        <a href="{% url 'detail' s.id %}">View Details</a> |
+        <a href="{% url 'slist_update' s.id %}">Update</a> |
+        <a href="{% url 'slist_delete' s.id %}">Delete</a>
+        <hr>
+    {% empty %}
+        <p>No shopping lists found.</p>
+    {% endfor %}
+    <a href="{% url 'home' %}">Back to Home</a>
+{% endblock %}
