@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Shopping List Form{% endblock %}
+{% block content %}
+    <h1>{% if is_update %}Update{% else %}Create{% endif %} Shopping List</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <h3>Shopping List Information</h3>
+        {% if shopping_list %}
+            <p>{{ shopping_list.title }}</p>
+            <input type="hidden" name="slist_id" value="{{ shopping_list.id }}">
+        {% else %}
+            {{ form.as_p }}
+        {% endif %}
+        {% if item_form %}
+            <hr>
+            <h3>Add Item</h3>
+            {{ item_form.as_p }}
+        {% endif %}
+        <br>
+        {% if shopping_list %}
+            <button type="submit" name="add_item">Add Another Item</button>
+            <button type="submit" name="finish">Finish</button>
+        {% else %}
+            <button type="submit" name="submit">Submit</button>
+        {% endif %}
+    </form>
+    <br>
+    <a href="{% url 'list' %}">Back to Shopping Lists</a>
+{% endblock %}
